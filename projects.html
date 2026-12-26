@@ -58,41 +58,6 @@
   <div class="wrap">
     <div class="accordion reveal">
 
-      <div class="acc-item" id="proj-traffic">
-        <div class="acc-head">
-          <div class="acc-head-main">
-            <span class="pname">Traffic Light Efficiency Analysis</span>
-            <span class="ptag">CP467 Image Processing · Team of 5</span>
-          </div>
-          <div class="acc-toggle"><i class="fa-solid fa-chevron-down"></i></div>
-        </div>
-        <div class="acc-body">
-          <div class="acc-body-inner">
-            <h4>The problem</h4>
-            <p>Signal timing is hard to improve without data, and roadside sensors are costly. We asked whether a few minutes of drone footage is enough to score how much waiting an intersection causes.</p>
-            <h4>Approach</h4>
-            <p>Vehicles are detected, tracked with OC-SORT after removing camera motion, and classed as stopped or moving. Each intersection's score is the average of (waiting time)<sup>1.5</sup> per vehicle, so one long wait costs more than several short ones.</p>
-            <h4>What we learned</h4>
-            <ul>
-              <li>RF-DETR had the higher validation F1 than YOLO26-L (0.946 vs 0.928) and was selected.</li>
-              <li>Better detection did not automatically mean better scoring: on the test intersections YOLO had the lower pooled score error (10.9% vs 15.6%) and fewer ID switches (50 vs 127). Tracking quality matters as much as detection.</li>
-              <li>On our own footage from Lethbridge, one intersection cost about 1.7 times as much per vehicle as the other. Five minutes is a small sample, so longer recordings would be needed to be sure.</li>
-            </ul>
-            <h4>My part</h4>
-            <p>Model analysis and comparison, and the progress and recap sections of the report. Team of 5.</p>
-            <h4>Demo</h4>
-            <figure style="margin:0 0 18px">
-              <a href="assets/projects/traffic-footage.jpg" target="_blank" rel="noopener"><img src="assets/projects/traffic-footage.jpg" width="1100" height="720" alt="Demo frame: two real intersections tracked and scored side by side" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
-              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Demo frame: two real intersections tracked and scored side by side</figcaption>
-            </figure>
-            <figure style="margin:0 0 18px">
-              <a href="assets/projects/traffic-accuracy.jpg" target="_blank" rel="noopener"><img src="assets/projects/traffic-accuracy.jpg" width="960" height="810" alt="Measured score against the ground-truth score on UAVDT test intersections" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
-              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Measured score against the ground-truth score on UAVDT test intersections</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-
       <div class="acc-item" id="proj-textlens">
         <div class="acc-head">
           <div class="acc-head-main">
