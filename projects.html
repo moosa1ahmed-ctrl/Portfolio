@@ -51,12 +51,138 @@
 <header class="page-head wrap reveal">
   <div class="eyebrow">Projects</div>
   <h1>Everything I've built</h1>
-  <p class="sec-sub">Course projects, a UX case study, and an active personal build. Click any project to see why it was made, what was used to build it, and the link.</p>
+  <p class="sec-sub">Course projects and a UX case study. Click any project to see why it was made and what was used to build it.</p>
 </header>
 
 <section>
   <div class="wrap">
     <div class="accordion reveal">
+
+      <div class="acc-item" id="proj-traffic">
+        <div class="acc-head">
+          <div class="acc-head-main">
+            <span class="pname">Traffic Light Efficiency Analysis</span>
+            <span class="ptag">CP467 Image Processing · Team of 5</span>
+          </div>
+          <div class="acc-toggle"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <h4>Description</h4>
+            <p>A method for scoring how efficient a traffic-light intersection is from drone footage. Vehicles are detected and tracked, each vehicle is classed as stopped or passing, and the intersection is scored from the waiting times. We compared YOLO26-L and RF-DETR (Base) and selected RF-DETR on validation F1 (0.946 vs 0.928), then scored two real intersections from our own drone footage in Lethbridge, Alberta. I worked on model analysis and comparison and on the progress reporting.</p>
+            <h4>Why</h4>
+            <p>Course project for CP467 Image Processing and Pattern Recognition.</p>
+            <h4>Tools &amp; concepts used</h4>
+            <ul>
+              <li>Python</li>
+              <li>YOLO26-L and RF-DETR object detection</li>
+              <li>OC-SORT object tracking</li>
+              <li>UAVDT dataset</li>
+              <li>Precision, recall, F1 and tracking metrics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" id="proj-textlens">
+        <div class="acc-head">
+          <div class="acc-head-main">
+            <span class="pname">TextLens, Android Text Recognition</span>
+            <span class="ptag">CP470 Android Programming · Team of 3</span>
+          </div>
+          <div class="acc-toggle"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <h4>Description</h4>
+            <p>An Android app that extracts editable text from photos on the phone, with a business card mode for contact details. As the data and QA developer, I was responsible for the Room database, repository and scan history, export and share, unit and instrumented tests, and the class diagram and documentation.</p>
+            <h4>Why</h4>
+            <p>Course project for CP470 Android Programming.</p>
+            <h4>Tools &amp; concepts used</h4>
+            <ul>
+              <li>Java, Android Studio</li>
+              <li>ML Kit Text Recognition, CameraX</li>
+              <li>Room database, MVVM architecture</li>
+              <li>JUnit, Robolectric and Espresso tests</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" id="proj-heart">
+        <div class="acc-head">
+          <div class="acc-head-main">
+            <span class="pname">Heart Failure Survival Prediction</span>
+            <span class="ptag">CP322 Machine Learning · Team of 4</span>
+          </div>
+          <div class="acc-toggle"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <h4>Description</h4>
+            <p>Predicting whether heart failure patients die during follow-up, using clinical records from 299 patients. We compared logistic regression with a decision tree using repeated cross-validation. Logistic regression had the higher accuracy (0.756), while the tuned decision tree had clearly higher recall (0.701 vs 0.481), which matters most when a missed high-risk patient is the costly error.</p>
+            <h4>Why</h4>
+            <p>Course project for CP322 Machine Learning.</p>
+            <h4>Tools &amp; concepts used</h4>
+            <ul>
+              <li>Logistic regression and decision trees</li>
+              <li>Cross-validation and hyperparameter tuning</li>
+              <li>Class imbalance, recall and F1 evaluation</li>
+              <li>Feature importance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" id="proj-shopcloud">
+        <div class="acc-head">
+          <div class="acc-head-main">
+            <span class="pname">ShopCloud, Containerised Cloud Architecture</span>
+            <span class="ptag">CP400V Cloud Computing · Team of 5</span>
+          </div>
+          <div class="acc-toggle"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <h4>Description</h4>
+            <p>A cloud architecture design for a small online store, with a working Docker Compose prototype: Nginx as entry point and load balancer, a stateless Flask API that can be scaled out, and PostgreSQL with persistent data on a private network. The design covers two availability zones, backups, security and failure scenarios; those cloud parts are a proposal, while the prototype runs on one computer.</p>
+            <h4>Why</h4>
+            <p>Course project for CP400V Cloud Computing.</p>
+            <h4>Tools &amp; concepts used</h4>
+            <ul>
+              <li>Docker, Docker Compose</li>
+              <li>Nginx load balancing</li>
+              <li>Python (Flask), PostgreSQL</li>
+              <li>Scalability, availability and security design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" id="proj-recsys">
+        <div class="acc-head">
+          <div class="acc-head-main">
+            <span class="pname">Recommender Systems: A Research Review</span>
+            <span class="ptag">CP421 Data Mining · Team of 3</span>
+          </div>
+          <div class="acc-toggle"><i class="fa-solid fa-chevron-down"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <h4>Description</h4>
+            <p>A paper reviewing six studies published between 2003 and 2022, from item-to-item collaborative filtering to real-time online training, organised around scale, response time, new users, changing data and recommendation quality. We proposed a fair-evaluation protocol and directions for future work.</p>
+            <h4>Why</h4>
+            <p>Course project for CP421 Data Mining.</p>
+            <h4>Tools &amp; concepts used</h4>
+            <ul>
+              <li>Collaborative filtering and matrix factorization</li>
+              <li>Neural collaborative filtering</li>
+              <li>Cold-start problem</li>
+              <li>Evaluation methodology</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <div class="acc-item" id="proj-smart-parking">
         <div class="acc-head">
