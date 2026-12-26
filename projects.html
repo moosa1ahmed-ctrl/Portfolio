@@ -68,18 +68,27 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>A method for scoring how efficient a traffic-light intersection is from drone footage. Vehicles are detected and tracked, each vehicle is classed as stopped or passing, and the intersection is scored from the waiting times. We compared YOLO26-L and RF-DETR (Base) and selected RF-DETR on validation F1 (0.946 vs 0.928), then scored two real intersections from our own drone footage in Lethbridge, Alberta. I worked on model analysis and comparison and on the progress reporting.</p>
-            <h4>Why</h4>
-            <p>Course project for CP467 Image Processing and Pattern Recognition.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>Signal timing is hard to improve without data, and roadside sensors are costly. We asked whether a few minutes of drone footage is enough to score how much waiting an intersection causes.</p>
+            <h4>Approach</h4>
+            <p>Vehicles are detected, tracked with OC-SORT after removing camera motion, and classed as stopped or moving. Each intersection's score is the average of (waiting time)<sup>1.5</sup> per vehicle, so one long wait costs more than several short ones.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>Python</li>
-              <li>YOLO26-L and RF-DETR object detection</li>
-              <li>OC-SORT object tracking</li>
-              <li>UAVDT dataset</li>
-              <li>Precision, recall, F1 and tracking metrics</li>
+              <li>RF-DETR had the higher validation F1 than YOLO26-L (0.946 vs 0.928) and was selected.</li>
+              <li>Better detection did not automatically mean better scoring: on the test intersections YOLO had the lower pooled score error (10.9% vs 15.6%) and fewer ID switches (50 vs 127). Tracking quality matters as much as detection.</li>
+              <li>On our own footage from Lethbridge, one intersection cost about 1.7 times as much per vehicle as the other. Five minutes is a small sample, so longer recordings would be needed to be sure.</li>
             </ul>
+            <h4>My part</h4>
+            <p>Model analysis and comparison, and the progress and recap sections of the report. Team of 5.</p>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/traffic-footage.jpg" target="_blank" rel="noopener"><img src="assets/projects/traffic-footage.jpg" width="1100" height="720" alt="Demo frame: two real intersections tracked and scored side by side" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Demo frame: two real intersections tracked and scored side by side</figcaption>
+            </figure>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/traffic-accuracy.jpg" target="_blank" rel="noopener"><img src="assets/projects/traffic-accuracy.jpg" width="960" height="810" alt="Measured score against the ground-truth score on UAVDT test intersections" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Measured score against the ground-truth score on UAVDT test intersections</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -94,17 +103,23 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>An Android app that extracts editable text from photos on the phone, with a business card mode for contact details. As the data and QA developer, I was responsible for the Room database, repository and scan history, export and share, unit and instrumented tests, and the class diagram and documentation.</p>
-            <h4>Why</h4>
-            <p>Course project for CP470 Android Programming.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>Retyping printed pages and business cards is slow and error-prone. TextLens reads them from a photo, entirely on the phone, with no server.</p>
+            <h4>How it works</h4>
+            <p>CameraX capture or gallery import, crop, rotate and contrast enhancement, then ML Kit text recognition. The text can be edited, searched, shared, exported, or turned into a phone contact. It follows MVVM with a Room database.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>Java, Android Studio</li>
-              <li>ML Kit Text Recognition, CameraX</li>
-              <li>Room database, MVVM architecture</li>
-              <li>JUnit, Robolectric and Espresso tests</li>
+              <li>We measured accuracy instead of assuming it, with a built-in Accuracy Lab (character error rate) on 11 real samples.</li>
+              <li>Printed pages averaged about 0.7% character error and business cards about 2.2%.</li>
+              <li>Handwriting averaged about 63% error, and our handwriting boost made all three paired samples worse. On-device OCR is strong for print and not yet dependable for handwriting.</li>
             </ul>
+            <h4>My part</h4>
+            <p>Data and QA developer: Room database, repository and scan history, export and share, unit and instrumented tests, class diagram and documentation. The final app has 83 passing computer-based tests and 22 passing instrumented tests. Team of 3.</p>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/textlens.jpg" target="_blank" rel="noopener"><img src="assets/projects/textlens.jpg" width="1100" height="583" alt="Crop and enhance a photo, then review the extracted text" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Crop and enhance a photo, then review the extracted text</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -119,17 +134,27 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>Predicting whether heart failure patients die during follow-up, using clinical records from 299 patients. We compared logistic regression with a decision tree using repeated cross-validation. Logistic regression had the higher accuracy (0.756), while the tuned decision tree had clearly higher recall (0.701 vs 0.481), which matters most when a missed high-risk patient is the costly error.</p>
-            <h4>Why</h4>
-            <p>Course project for CP322 Machine Learning.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>Can routine clinical records show which heart failure patients are at high risk of death during follow-up? We used a public dataset of 299 patients.</p>
+            <h4>Approach</h4>
+            <p>Logistic regression against a decision tree, with repeated 5-fold cross-validation, class weighting, tree tuning and permutation importance.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>Logistic regression and decision trees</li>
-              <li>Cross-validation and hyperparameter tuning</li>
-              <li>Class imbalance, recall and F1 evaluation</li>
-              <li>Feature importance</li>
+              <li>Accuracy misleads on imbalanced data: predicting that everyone survives already scores about 68%.</li>
+              <li>The tuned tree raised recall from 0.481 to 0.701 while accuracy stayed about the same (0.756 to 0.749). In this setting a missed high-risk patient is the costly mistake.</li>
+              <li>An unrestricted tree scored 1.0 in training and only 0.65 in validation, a clear case of overfitting.</li>
+              <li>A single train/test split gave recall of 0.368, against 0.481 with cross-validation. With small data, one split can mislead.</li>
+              <li>Ejection fraction and serum creatinine stood out as important features.</li>
             </ul>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/heart-models.jpg" target="_blank" rel="noopener"><img src="assets/projects/heart-models.jpg" width="1100" height="546" alt="Accuracy, recall, precision and F1 for the four model variants" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Accuracy, recall, precision and F1 for the four model variants</figcaption>
+            </figure>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/heart-confusion.jpg" target="_blank" rel="noopener"><img src="assets/projects/heart-confusion.jpg" width="559" height="455" alt="Cross-validated confusion matrix of the tuned decision tree" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Cross-validated confusion matrix of the tuned decision tree</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -144,17 +169,26 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>A cloud architecture design for a small online store, with a working Docker Compose prototype: Nginx as entry point and load balancer, a stateless Flask API that can be scaled out, and PostgreSQL with persistent data on a private network. The design covers two availability zones, backups, security and failure scenarios; those cloud parts are a proposal, while the prototype runs on one computer.</p>
-            <h4>Why</h4>
-            <p>Course project for CP400V Cloud Computing.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>How should a small online store be designed so it survives sales peaks and failures at a cost a small business can afford?</p>
+            <h4>Approach</h4>
+            <p>A design in one Canadian region with two availability zones, built from cloud architecture patterns, plus a Docker Compose prototype of its core: Nginx as the only entry point and load balancer, a stateless Flask API, and PostgreSQL on a private network.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>Docker, Docker Compose</li>
-              <li>Nginx load balancing</li>
-              <li>Python (Flask), PostgreSQL</li>
-              <li>Scalability, availability and security design</li>
+              <li>Statelessness is what makes scaling easy: carts and orders live in the database, so any backend copy can serve any request.</li>
+              <li>Failure is part of the design. When one backend is killed the others keep serving, and when the database is down the API returns a clear 503 instead of crashing.</li>
+              <li>An order and its stock update run in one transaction, so stock only drops if the order is saved.</li>
+              <li>The prototype runs on one computer. Two zones, automatic scaling and managed security services are proposed, not built.</li>
             </ul>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/shopcloud-store.jpg" target="_blank" rel="noopener"><img src="assets/projects/shopcloud-store.jpg" width="1000" height="1076" alt="The prototype store, showing which backend served the request" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">The prototype store, showing which backend served the request</figcaption>
+            </figure>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/shopcloud-architecture.jpg" target="_blank" rel="noopener"><img src="assets/projects/shopcloud-architecture.jpg" width="1400" height="972" alt="The proposed cloud architecture; the parts marked P are in the prototype" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">The proposed cloud architecture; the parts marked P are in the prototype</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -169,16 +203,15 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>A paper reviewing six studies published between 2003 and 2022, from item-to-item collaborative filtering to real-time online training, organised around scale, response time, new users, changing data and recommendation quality. We proposed a fair-evaluation protocol and directions for future work.</p>
-            <h4>Why</h4>
-            <p>Course project for CP421 Data Mining.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The question</h4>
+            <p>How did recommender systems get from item-to-item filtering to real-time learning, and which problems are really solved?</p>
+            <h4>Approach</h4>
+            <p>We compared six studies (2003 to 2022) against five challenges Amazon named in 2003: scale, response time, new users, changing data and recommendation quality.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>Collaborative filtering and matrix factorization</li>
-              <li>Neural collaborative filtering</li>
-              <li>Cold-start problem</li>
-              <li>Evaluation methodology</li>
+              <li>Scale and speed were largely solved through engineering.</li>
+              <li>Accuracy gains from more complex models often proved fragile under a fair re-test, so strong baselines matter.</li>
+              <li>New users and fast-changing data remain open. We proposed a fair-evaluation protocol, combining content-based cold-start models with real-time training, and routinely measuring diversity.</li>
             </ul>
           </div>
         </div>
@@ -195,19 +228,23 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>The urban parking assignment problem, matching drivers to open spots efficiently, modeled as two different problems at once: a graph search task and a Markov Decision Process, to see how deterministic optimization stacks up against adaptive reinforcement learning on the exact same scenarios. I built two solvers from scratch to compare directly: Dijkstra's algorithm combined with hill climbing for the deterministic side, and a Q-learning agent for the adaptive side, run head-to-head across 3 constraint scenarios (limited availability, walking-distance limits) and evaluated on total cost, adaptability, and convergence speed.</p>
-            <h4>Why</h4>
-            <p>Course project for CP468 Artificial Intelligence, built with a 4-person team as a way to explore two different AI paradigms, search-based optimization and reinforcement learning, on the same real-world problem rather than in isolation.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>A driver has to pick a parking lot while balancing driving time, price, walking distance and availability.</p>
+            <h4>Approach</h4>
+            <p>We solved the same road network twice: Dijkstra's shortest paths with hill climbing, and a Q-learning agent that learns the choice from rewards in a Markov Decision Process.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>Python</li>
-              <li>Dijkstra's algorithm with hill climbing</li>
-              <li>From-scratch Q-learning agent</li>
-              <li>Simulations across 3 constraint scenarios (availability, walking-distance limits)</li>
-              <li>Evaluation on total cost, adaptability, and convergence</li>
-              <li>Co-authored an 8-page IEEE-format research paper with the team and presented findings to the class</li>
+              <li>Both picked the same feasible lot in all three scenarios, including when the preferred lot was too far or unavailable.</li>
+              <li>In the baseline the exact method was slightly cheaper (14.5 vs 15.5), because the learned route was less direct.</li>
+              <li>Training took longer to settle when constraints changed the best choice. On a small network with known costs, exact search is the better tool; learning is worth it when the environment cannot be modelled in advance.</li>
             </ul>
+            <h4>My part</h4>
+            <p>Co-built the solvers and co-authored the IEEE-format paper with a team of 4.</p>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/parking-training.jpg" target="_blank" rel="noopener"><img src="assets/projects/parking-training.jpg" width="1100" height="701" alt="Q-learning reward settling over training in the three scenarios" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Q-learning reward settling over training in the three scenarios</figcaption>
+            </figure>
             <a class="acc-source-link" href="https://github.com/moosa1ahmed-ctrl/smart-parking-optimization-r1" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> View repository</a>
           </div>
         </div>
@@ -224,18 +261,31 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>A WPF desktop application for browsing and managing a vehicle rental fleet, built by a 7-person Agile team across a full software engineering lifecycle: requirements gathering, sprint planning, and delivery over 3 sprints and 2 milestones. I worked as Scrum Master and developer, and focused heavily on the data layer - a 4-entity PostgreSQL database integrated through Entity Framework Core with version-controlled migrations. The implemented scope covers account registration, login, profile setup, and vehicle browsing by year, make, model, location, and price; the booking data model is in place, but the front-end booking flow itself wasn't fully wired up by the end of the term.</p>
-            <h4>Why</h4>
-            <p>Course project for CP317 Software Engineering, run as a 7-person team specifically to practice a full Agile lifecycle end to end rather than just writing code from a finished spec.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>Rental customers need to find and book a car; the company needs to manage its fleet, users and revenue.</p>
+            <h4>What the team delivered</h4>
+            <p>A C#/.NET WPF application with account setup, filtered search, a persistent cart, booking with simulated payment, a booking dashboard, an admin portal for users, cars and bookings, and a KPI dashboard. Data is stored in PostgreSQL through Entity Framework Core.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>C#, WPF</li>
-              <li>PostgreSQL, Entity Framework Core</li>
-              <li>Account registration, login, profile setup</li>
-              <li>Vehicle browsing and filtering</li>
-              <li>Scrum Master &amp; developer, 7-person Agile team</li>
+              <li>Separating the interface, business logic and data access let features be added sprint by sprint.</li>
+              <li>Admin rights can only be granted in the database, not from inside the app.</li>
+              <li>Payment is simulated; no real gateway is connected.</li>
             </ul>
+            <h4>My part</h4>
+            <p>Scrum Master and backend developer on a team of 7, over 3 sprints.</p>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/car-browse.jpg" target="_blank" rel="noopener"><img src="assets/projects/car-browse.jpg" width="1100" height="630" alt="Search with filters" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Search with filters</figcaption>
+            </figure>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/car-booking.jpg" target="_blank" rel="noopener"><img src="assets/projects/car-booking.jpg" width="1100" height="632" alt="Vehicle details with the price for the chosen dates" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Vehicle details with the price for the chosen dates</figcaption>
+            </figure>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/car-kpis.jpg" target="_blank" rel="noopener"><img src="assets/projects/car-kpis.jpg" width="640" height="370" alt="Admin KPI dashboard" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Admin KPI dashboard</figcaption>
+            </figure>
             <a class="acc-source-link" href="https://github.com/moosa1ahmed-ctrl/car-rental-system" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> View repository</a>
           </div>
         </div>
@@ -252,19 +302,27 @@
         </div>
         <div class="acc-body">
           <div class="acc-body-inner">
-            <h4>Description</h4>
-            <p>Built to go through the complete database lifecycle for an equipment testing center rather than just writing isolated queries: ER/EER modeling of the real-world entities and relationships, translating that into an 11-table relational schema with enforced primary/foreign key and CHECK constraints, then formally proving it through 3NF and BCNF normalization. On top of that I wrote reporting-style SQL, including subqueries, correlated subqueries, window functions, and views built on nested subqueries, then built a working Python CLI menu and a Tkinter GUI so the database was actually usable, not just theoretically sound.</p>
-            <h4>Why</h4>
-            <p>Course project for CP363 Database Systems, built with a partner specifically to practice full database design, from modeling and normalization proofs through to a real interface, rather than working with a schema that was already handed to us.</p>
-            <h4>Tools &amp; concepts used</h4>
+            <h4>The problem</h4>
+            <p>A testing centre has to track equipment, client bookings, labs, technicians, test sessions, reports, invoices and maintenance without duplicated or contradictory data.</p>
+            <h4>Approach</h4>
+            <p>ER modelling into an 11-table MySQL schema with key and CHECK constraints, normalized to 3NF and BCNF, with views, subqueries and window functions, plus a Python command-line menu and a Tkinter interface.</p>
+            <h4>What we learned</h4>
             <ul>
-              <li>MySQL, Python, Tkinter</li>
-              <li>11-table schema with enforced PK/FK and CHECK constraints</li>
-              <li>Subqueries, correlated subqueries, and window functions</li>
-              <li>Views with nested subqueries</li>
-              <li>Formal normalization to 3NF and BCNF</li>
-              <li>Python CLI menu and Tkinter GUI application on top</li>
+              <li>Many-to-many relationships, such as bookings and equipment, need their own tables.</li>
+              <li>Constraints in the database stop bad values no matter which interface writes them.</li>
+              <li>Views keep complex reporting queries in one place and the application code simple.</li>
             </ul>
+            <h4>My part</h4>
+            <p>Team lead and database developer. Team of 2.</p>
+            <h4>Demo</h4>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/dbms-menu.jpg" target="_blank" rel="noopener"><img src="assets/projects/dbms-menu.jpg" width="900" height="520" alt="Tkinter application menu" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Tkinter application menu</figcaption>
+            </figure>
+            <figure style="margin:0 0 18px">
+              <a href="assets/projects/dbms-bookings.jpg" target="_blank" rel="noopener"><img src="assets/projects/dbms-bookings.jpg" width="900" height="520" alt="Bookings joined with client and lab, on the sample data" style="width:100%;max-width:720px;height:auto;display:block;border:1px solid var(--border);border-radius:8px"></a>
+              <figcaption style="font-size:.85rem;color:var(--ink-faint);margin-top:6px">Bookings joined with client and lab, on the sample data</figcaption>
+            </figure>
             <a class="acc-source-link" href="https://github.com/moosa1ahmed-ctrl/equipment-test-center-dbms" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i class="fa-brands fa-github"></i> View repository</a>
           </div>
         </div>
